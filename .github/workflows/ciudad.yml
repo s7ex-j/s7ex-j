@@ -1,0 +1,65 @@
+name: Dibujar la ciudad
+
+on:
+  schedule:
+    - cron: "17 10 * * *" # 5:17 a. m. en Lima
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["ciudad/**", ".github/workflows/ciudad.yml"]
+
+# Comparte grupo con visita.yml: los dos escriben en la rama output.
+concurrency:
+  group: output-branch
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  dibujar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: output
+          path: output
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ciudad/motor/target
+          key: motor-${{ hashFiles('ciudad/motor/**', '!ciudad/motor/target/**') }}
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: r-lib/actions/setup-r@v2
+      - run: pip install --break-system-packages duckdb
+      - run: node --test ciudad/interaccion/accion.test.ts
+      - name: Datos, dibujo y README
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: ciudad/dibujar.sh output/ciudad
+      - name: Guardar
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C output rm -rq --ignore-unmatch assets
+          git -C output add ciudad
+          if ! git -C output diff --staged --quiet; then
+            # La rama output guarda un solo commit: las imágenes cambian cada día y su historial no sirve.
+            antes=$(git -C output rev-parse HEAD)
+            nuevo=$(git -C output commit-tree "$(git -C output write-tree)" -m "Ciudad al día")
+            git -C output push --force-with-lease="output:$antes" origin "$nuevo:refs/heads/output"
+          fi
+          git add README.md README.es.md
+          git diff --staged --quiet || { git commit -m "README al día"; git push origin HEAD:main; }
+      - name: Enlaces
+        continue-on-error: true
+        working-directory: ciudad/plantilla
+        run: go run . -revisar -destino ../..

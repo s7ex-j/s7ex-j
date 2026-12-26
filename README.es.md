@@ -1,226 +1,182 @@
-<div align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/s7ex-j/s7ex-j/main/ciudad/portada/cuarto-es-noche.webp"><img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/main/ciudad/portada/cuarto-es-dia.webp" width="100%" alt="El cuarto de Term en 3D. Term, un fantasma verde con cara de terminal y lentes gruesos, saluda sobre la alfombra; Noni, la gata, duerme junto a los libros."></picture>
 
-<!-- BANNER -->
-<img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/assets/banner-dark.svg" width="100%" alt="profile.sh --live">
+[English](README.md) · **Español**
 
-<br>
+# Hola, soy s7ex-j
 
-<!-- NAME / TAGLINE -->
-<a href="https://github.com/s7ex-j">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=24&duration=2000&pause=800&color=93A9EE&center=true&vCenter=true&width=800&lines=Andre+-+Analista+de+Datos+Jr;Ing.+Industrial+%C2%B7+Ciencia+de+Datos+%C2%B7+Stacking+%C2%B7+Estad%C3%ADstica" alt="typing banner">
-</a>
+Estudio Ingeniería Industrial y Ciencia de Datos en Lima. Convierto datos desordenados en modelos, dashboards y apps que se pueden usar.
 
-<br>
+<sub>Andre Vilca · Analista de Datos Jr / BI</sub>
 
-<!-- SOCIALS -->
-<a href="https://instagram.com/s7ex.j"><img src="https://img.shields.io/badge/Instagram-dd2a36?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" height="30"></a>
-<a href="https://github.com/s7ex-j"><img src="https://img.shields.io/badge/GitHub-0d1117?style=for-the-badge&logo=github&logoColor=93A9EE" alt="GitHub" height="30"></a>
-<a href="https://orcid.org/0009-0009-7897-3439"><img src="https://img.shields.io/badge/ORCID-A6CE39?style=for-the-badge&logo=orcid&logoColor=white" alt="ORCID" height="30"></a>
-<a href="https://www.researchgate.net/profile/Jharol-Vilca-Ramos"><img src="https://img.shields.io/badge/ResearchGate-00CCBB?style=for-the-badge&logo=researchgate&logoColor=white" alt="ResearchGate" height="30"></a>
-<a href="https://www.linkedin.com/in/andre-vilca-ramos/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" height="30"></a>
+<p>
+  <a href="https://www.linkedin.com/in/andre-vilca-ramos/"><img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/enlace-linkedin.png" height="42" alt="LinkedIn"></a>
+  <a href="https://www.researchgate.net/profile/Jharol-Vilca-Ramos"><img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/enlace-researchgate.png" height="42" alt="ResearchGate"></a>
+  <a href="https://orcid.org/0009-0009-7897-3439"><img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/enlace-orcid.png" height="42" alt="ORCID"></a>
+  <a href="https://www.instagram.com/s7ex.git/"><img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/enlace-instagram.png" height="42" alt="Instagram"></a>
+</p>
 
-<br>
+## La ciudad de mis repos
 
-<img src="https://komarev.com/ghpvc/?username=s7ex-j&label=profile%20views&color=93A9EE&style=flat" alt="profile views">
+Desde la ventana de Term se ve esto. Cada edificio es un proyecto y crece con sus commits; Term está siempre en la azotea del más alto.
 
-<sub><a href="README.md">English</a> · <b>Español</b></sub>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/ciudad-noche.webp"><img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/ciudad-dia.webp" width="100%" alt="Ciudad isométrica con ocho edificios, uno por proyecto, autos en las calles y Term en la azotea del más alto."></picture>
 
-</div>
+**Deja algo en la ciudad.** Se queda en el dibujo para todos.
 
----
+<p>
+  <a href="https://github.com/s7ex-j/s7ex-j/issues/new?title=ciudad%3A+auto"><img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/boton-auto-es.png" height="42" alt="Dejar un auto"></a>
+  <a href="https://github.com/s7ex-j/s7ex-j/issues/new?title=ciudad%3A+arbol"><img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/boton-arbol-es.png" height="42" alt="Plantar un árbol"></a>
+  <a href="https://github.com/s7ex-j/s7ex-j/issues/new?title=ciudad%3A+globo"><img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/boton-globo-es.png" height="42" alt="Soltar un globo"></a>
+  <a href="https://github.com/s7ex-j/s7ex-j/issues/new?title=ciudad%3A+garua"><img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/boton-garua-es.png" height="42" alt="Traer o despejar la garúa"></a>
+</p>
 
-<details align="center">
-  <summary>📚 Tabla de Contenidos</summary>
-  
-  - [Este soy yo :)](#este-soy-yo-)
-  - [En construcción](#en-construcción)
-  - [Publicaciones](#publicaciones)
-  - [En qué ando pensando](#en-qué-ando-pensando)
-  - [Mi stack ideal](#mi-stack-ideal)
-  - [Radar de habilidades](#radar-de-habilidades)
-  - [Pulso](#pulso)
-  - [Proyectos destacados](#proyectos-destacados)
-  
+<sub>Cada botón abre un issue ya escrito: solo presiona <b>Create</b>. El dibujo puede tardar unos minutos en cambiar.</sub>
+
+## Proyectos
+
+<p><a href="https://github.com/s7ex-j/dashboard-demanda-delivery"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/repo-dashboard-es-noche.png"><img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/repo-dashboard-es-dia.png" width="49%" alt="Dashboard de demanda"></picture></a>
+<a href="https://github.com/s7ex-j/demanda-delivery-v2"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/repo-elasticidad-es-noche.png"><img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/repo-elasticidad-es-dia.png" width="49%" alt="Elasticidad en delivery"></picture></a></p>
+
+<p><a href="https://github.com/s7ex-j/A.N.D.R.E-Modelo-predictivo-mundiales"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/repo-andre-es-noche.png"><img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/repo-andre-es-dia.png" width="49%" alt="A.N.D.R.E."></picture></a>
+<a href="https://github.com/s7ex-j/Dophamine"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/repo-dophamine-es-noche.png"><img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/repo-dophamine-es-dia.png" width="49%" alt="Dophamine"></picture></a></p>
+
+<p><a href="https://github.com/s7ex-j/theyso"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/repo-theyso-es-noche.png"><img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/repo-theyso-es-dia.png" width="49%" alt="Theyso"></picture></a>
+<a href="https://github.com/s7ex-j/plantillas-latex-ieee-apa7"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/repo-latex-es-noche.png"><img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/repo-latex-es-dia.png" width="49%" alt="Plantillas LaTeX"></picture></a></p>
+
+<p><a href="https://github.com/s7ex-j/telar"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/repo-telar-es-noche.png"><img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/repo-telar-es-dia.png" width="49%" alt="Telar"></picture></a>
+<a href="https://github.com/s7ex-j/mussc"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/repo-mussc-es-noche.png"><img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/repo-mussc-es-dia.png" width="49%" alt="Mussc"></picture></a></p>
+
+### Lo que hay dentro de cada uno
+
+<details>
+<summary><b>Dashboard de demanda</b> · SQL, DuckDB, DAX · v1.0.0</summary>
+
+Convierte 456,548 registros de pedidos en un modelo estrella con 10 consultas de negocio. Tiene 17 reglas de calidad que detienen el proceso si algo falla, y cada consulta se recalcula en pandas para comprobarla.
+
+[Informe en Looker Studio](https://lookerstudio.google.com/reporting/26c68f6d-8127-45d0-81d8-99ef04342e32) · [Código](https://github.com/s7ex-j/dashboard-demanda-delivery)
+
 </details>
 
-## Este soy yo :)
+<details>
+<summary><b>Elasticidad en delivery</b> · Python, LaTeX · v3.3.0</summary>
 
-Hola, soy **Andre** (Jharol André Vilca Ramos), estudiante de doble carrera en Ingeniería Industrial y Ciencia de Datos, desde Lima, Perú 🇵🇪.
-Construyo pipelines SQL, modelos y dashboards que convierten datos operativos desordenados en decisiones accionables, con el rigor de la ingeniería industrial aplicado a problemas de ciencia de datos.
+¿Cuánto cae la demanda cuando sube el precio? Depende de cómo se mida: −0.76 en el modelo principal y −1.60 al comparar cada plato consigo mismo. El informe explica por qué difieren y qué no se puede concluir. Sus 53 tests reproducen las cifras.
 
-Soy lector inquieto: leo papers sobre equidad en IA, economía conductual, psicología de la decisión, ingeniería ambiental, informática jurídica y ciencias del ejercicio, lo que me llame la atención ese día.
+[Código e informe](https://github.com/s7ex-j/demanda-delivery-v2)
 
-- 🎓 **Estudiante**: Ingeniería Industrial + Ciencia de Datos (doble carrera)
-- 📍 **Ubicación**: Lima, Perú
-- 🏢 **Rol objetivo**: Analista de Datos Junior / Practicante BI
-- 📊 **Uso diario**: Python (Pandas, scikit-learn, statsmodels), R (XGBoost, Stan/brms), TypeScript
-- 🗄️ **Stack BI**: SQL (DuckDB: CTE, funciones de ventana, modelo estrella), Power BI (DAX), Looker Studio
-- 🧪 **Intereses de investigación**: ética y equidad en IA, neurociencia de la decisión, economía conductual, sostenibilidad ambiental, informática jurídica, ciencias del ejercicio, métodos de ensamble para predicción
-- 📝 **Redacción académica**: LaTeX (IEEE, APA 7), informes reproducibles con DOI en Zenodo y [ResearchGate](https://www.researchgate.net/profile/Jharol-Vilca-Ramos) — ver [Publicaciones](#publicaciones)
+</details>
 
-<br>
+<details>
+<summary><b>A.N.D.R.E.</b> · R, XGBoost, Stan</summary>
 
-<div align="center">
+Predice partidos de selecciones combinando cuatro modelos. Acierta el 60.6 % de 4,098 partidos que ninguno usó para ajustarse. XGBoost solo rinde igual (60.4 %), y el repo lo dice.
 
-## 🔮 En construcción
+[Dashboard en vivo](https://s7ex-j.github.io/A.N.D.R.E-Modelo-predictivo-mundiales/) · [Código](https://github.com/s7ex-j/A.N.D.R.E-Modelo-predictivo-mundiales)
 
-| Proyecto | Descripción | Estado | Stack |
-|---|---|---|---|
-| [`dashboard-demanda-delivery`](https://github.com/s7ex-j/dashboard-demanda-delivery) | Modelo estrella en DuckDB, 10 marts SQL, 17 reglas de calidad de datos y tests; Power BI (DAX) + [Looker Studio] público(https://lookerstudio.google.com/reporting/26c68f6d-8127-45d0-81d8-99ef04342e32) · [DOI](https://doi.org/10.5281/zenodo.23753183) | ✅ v1.0.0 | SQL · DuckDB · Power BI · Looker Studio |
-| [`demanda-delivery-v2`](https://github.com/s7ex-j/demanda-delivery-v2) | Elasticidad precio-demanda en delivery de comidas (456 mil obs.): OLS, panel con efectos fijos, IV, splines · [DOI](https://doi.org/10.5281/zenodo.23586040) | ✅ v3.3.0 | Python · statsmodels · linearmodels · LaTeX |
-| [`A.N.D.R.E.`](https://github.com/s7ex-j/A.N.D.R.E-Modelo-predictivo-mundiales) | Predictor de partidos de fútbol con stacking de modelos (Mundial 2026) | ⚡ Activo | R · XGBoost · Stan/brms · plumber |
-| [`dophamine`](https://github.com/s7ex-j/Dophamine) | App de bienestar offline-first: nutrición, entrenamiento y biometría con resúmenes semanales · [sitio](https://s7ex-j.github.io/Dophamine/) · [app web](https://s7ex-j.github.io/Dophamine/app/) | 🚀 v0.3.0 | TypeScript · React Native · SQLite |
-| [`theyso`](https://github.com/s7ex-j/theyso) | Control remoto autoalojado de Claude Code / OpenCode desde el celular: servidor local + app Flutter, sin nube de por medio | 🚀 v0.1.2 | Python · WebSockets · Flutter · Tailscale |
-| [`LaTeX Templates`](https://github.com/s7ex-j/plantillas-latex-ieee-apa7) | Plantillas de redacción académica según las normas IEEE y APA 7 | ✅ Mantenimiento | LaTeX · IEEE · APA 7 |
+</details>
 
-</div>
+<details>
+<summary><b>Dophamine</b> · TypeScript, React Native, SQLite · v0.51.4</summary>
 
----
+Entreno, comida y peso en una sola app. Dice qué carga toca en cada serie y cuánto falta comer hoy. Sin cuentas, sin servidor y sin anuncios: los datos se quedan en el teléfono.
 
-<div align="center">
+[Descargar para Android](https://github.com/s7ex-j/Dophamine/releases/latest) · [Abrir en iPhone](https://s7ex-j.github.io/Dophamine/pwa/) · [Sitio](https://s7ex-j.github.io/Dophamine/)
 
-## 📄 Publicaciones
+</details>
 
-</div>
+<details>
+<summary><b>Theyso</b> · Python, Dart (Flutter)</summary>
 
-**Elasticidad precio-demanda en el servicio de delivery de comidas: evidencia desde datos transaccionales** (2026). Documento de trabajo, v3.3.0.
-Elasticidad precio-demanda en una plataforma de delivery con 456 548 observaciones semana × centro × plato: OLS, efectos fijos de dos vías, IV 2SLS, splines cúbicos restringidos y regresión cuantil. Hallazgo principal: la elasticidad no es un solo número; varía con el nivel de precio, la categoría, la semana y la estrategia de identificación.
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23586040-1682D4?style=flat-square)](https://doi.org/10.5281/zenodo.23586040) [![ResearchGate](https://img.shields.io/badge/ResearchGate-preprint-00CCBB?style=flat-square&logo=researchgate&logoColor=white)](https://www.researchgate.net/publication/416623085_Elasticidad_Precio-Demanda_en_el_Servicio_de_Delivery_de_Comidas_Evidencia_desde_Datos_Transaccionales) [![Code](https://img.shields.io/badge/code-demanda--delivery--v2-0d1117?style=flat-square&logo=github)](https://github.com/s7ex-j/demanda-delivery-v2)
+Controla Claude Code u OpenCode de tu PC desde el celular, por tu propia red de Tailscale y sin servidores de terceros. Cada comando pasa por reglas: `rm -rf ~` se rechaza solo y `git push --force` pide tu huella. Está en fase alfa.
 
-**Dashboard de demanda en delivery: SQL (DuckDB), Power BI y Looker Studio** (2026). Software, v1.0.0.
-Capa de datos y dashboards sobre el mismo dataset de 456 548 filas: modelo estrella, 10 consultas de negocio con CTE y funciones de ventana (ABC, cohortes, índice de promoción, deciles de precio), 17 reglas de calidad que detienen el pipeline y tests que concilian cada cifra con el estudio anterior.
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23753183-1682D4?style=flat-square)](https://doi.org/10.5281/zenodo.23753183) [![Looker Studio](https://img.shields.io/badge/Looker_Studio-live_report-4285F4?style=flat-square&logo=looker&logoColor=white)](https://lookerstudio.google.com/reporting/26c68f6d-8127-45d0-81d8-99ef04342e32) [![Code](https://img.shields.io/badge/code-dashboard--demanda--delivery-0d1117?style=flat-square&logo=github)](https://github.com/s7ex-j/dashboard-demanda-delivery)
+[Código](https://github.com/s7ex-j/theyso)
 
-**Informe Técnico: Caracterización Fisicoquímica de Suelos Urbanos del Parque Kennedy** (2026). Informe técnico.
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21695655-1682D4?style=flat-square)](https://doi.org/10.5281/zenodo.21695655) [![Code](https://img.shields.io/badge/repo-Informe--Tecnico--Parque--Kennedy-0d1117?style=flat-square&logo=github)](https://github.com/s7ex-j/Informe-Tecnico-Parque-Kennedy)
+</details>
 
----
+<details>
+<summary><b>Plantillas LaTeX</b> · TeX</summary>
 
-<div align="center">
+Formatos IEEE y APA 7 a dos columnas, en español. GitHub las compila en cada cambio para comprobar que funcionan.
 
-## 💡 En qué ando pensando
+[Plantillas](https://github.com/s7ex-j/plantillas-latex-ieee-apa7)
 
-Ahora mismo, Andre está metido de lleno en:
-- **Ingeniería Industrial + IA**: optimizar sistemas con decisiones basadas en datos
-- **Inferencia causal**: contrafactuales para medir impacto real
-- **Analítica de fútbol / xG**: métodos de ensamble para predecir partidos
-- **IA en documentos legales**: NLP para analizar contratos (proyecto paralelo)
-- **Neurociencia de la decisión**: lo que el cerebro dice sobre cómo elegimos
-- **Ciencias del ejercicio y nutrición**: seguimiento de bienestar con datos
+</details>
 
-<br>
+<details>
+<summary><b>Telar</b> · JavaScript, three.js</summary>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=13&duration=2500&pause=1000&color=6366F7&center=true&vCenter=true&width=550&lines=Ahora:+IA+industrial+para+optimizar+sistemas;Luego:+inferencia+causal+en+anal%C3%ADtica+deportiva;Leyendo:+papers+de+neurociencia+de+la+decisi%C3%B3n" alt="thinking">
+Plugin para que Claude diseñe páginas web con una idea propia en cada proyecto, también en 3D. Trae diez skills, siete plantillas y herramientas de revisión.
 
-</div>
+[Código y ejemplos](https://github.com/s7ex-j/telar)
 
----
+</details>
 
-<div align="center">
+<details>
+<summary><b>Mussc</b> · JavaScript, Android · v1.0.14</summary>
 
-## Mi stack ideal
+App para ensayar en grupo. Subes el audio de una canción y devuelve la letra con acordes, los compases y la partitura de cada instrumento. Es gratis y no pide cuenta.
 
-<!-- Using shields.io tech badges - reliable and theme-aware -->
-<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
-<img src="https://img.shields.io/badge/R-276DC3?style=for-the-badge&logo=r&logoColor=white" alt="R">
-<img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
-<img src="https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Native">
-<img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite">
-<img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
-<img src="https://img.shields.io/badge/LaTeX-008080?style=for-the-badge&logo=latex&logoColor=white" alt="LaTeX">
-<img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy">
-<img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas">
-<img src="https://img.shields.io/badge/scikit_learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white" alt="scikit-learn">
-<img src="https://img.shields.io/badge/statsmodels-005C9C?style=for-the-badge&logo=python&logoColor=white" alt="statsmodels">
-<img src="https://img.shields.io/badge/XGBoost-EC3D3D?style=for-the-badge&logo=xgboost&logoColor=white" alt="XGBoost">
-<img src="https://img.shields.io/badge/Stan-B2001D?style=for-the-badge&logo=stan&logoColor=white" alt="Stan">
+[Página](https://s7ex-j.github.io/mussc/) · [Abrir en el navegador](https://s7ex-j.github.io/mussc/app.html) · [Código](https://github.com/s7ex-j/mussc)
 
-<br><br>
+</details>
 
-<sub>BI e ingeniería de datos</sub><br>
-<img src="https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQL">
-<img src="https://img.shields.io/badge/DuckDB-FFF000?style=for-the-badge&logo=duckdb&logoColor=black" alt="DuckDB">
-<img src="https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black" alt="Power BI">
-<img src="https://img.shields.io/badge/Looker_Studio-4285F4?style=for-the-badge&logo=looker&logoColor=white" alt="Looker Studio">
-<img src="https://img.shields.io/badge/pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="pytest">
+## ¿Por dónde empiezo?
 
-</div>
+| Si te interesa… | Empieza por |
+|---|---|
+| Análisis de datos y BI | [Dashboard de demanda](https://github.com/s7ex-j/dashboard-demanda-delivery), y luego el [estudio](https://github.com/s7ex-j/demanda-delivery-v2) del que sale |
+| Modelos predictivos | [A.N.D.R.E.](https://github.com/s7ex-j/A.N.D.R.E-Modelo-predictivo-mundiales) |
+| Algo para usar hoy | [Dophamine](https://s7ex-j.github.io/Dophamine/) si entrenas, [Mussc](https://s7ex-j.github.io/mussc/) si tocas en un grupo |
+| Escribir un informe | [Plantillas LaTeX](https://github.com/s7ex-j/plantillas-latex-ieee-apa7) |
+| Trabajar con agentes de IA | [Theyso](https://github.com/s7ex-j/theyso) y [Telar](https://github.com/s7ex-j/telar) |
 
----
+## La avenida de los últimos seis meses
 
-<div align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/avenida-noche.png"><img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/avenida-dia.png" width="100%" alt="Fila de 26 edificios, uno por semana, cuya altura mide los commits públicos."></picture>
 
-## 🧩 Radar de habilidades
+Cada edificio es una semana de commits públicos; los lotes vacíos son semanas sin ninguno. En las últimas 8 semanas completas hubo 47, y el ritmo se mantiene estable.
 
-<table>
-<tr>
-<td width="50%" align="center" valign="middle">
+## Investigación
 
-<img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/assets/radar-dark.svg" width="400" alt="radar de habilidades">
+- **Elasticidad precio-demanda en el delivery de comidas** (2026). Working paper. [DOI](https://doi.org/10.5281/zenodo.23586040) · [ResearchGate](https://www.researchgate.net/publication/416623085_Elasticidad_Precio-Demanda_en_el_Servicio_de_Delivery_de_Comidas_Evidencia_desde_Datos_Transaccionales)
+- **Dashboard de demanda en delivery** (2026). Software. [DOI](https://doi.org/10.5281/zenodo.23753183) · [Informe en Looker Studio](https://lookerstudio.google.com/reporting/26c68f6d-8127-45d0-81d8-99ef04342e32)
+- **Suelos urbanos del Parque Kennedy** (2026). Informe técnico. [DOI](https://doi.org/10.5281/zenodo.21695655) · [Repositorio](https://github.com/s7ex-j/Informe-Tecnico-Parque-Kennedy)
 
-</td>
-<td width="50%" align="center" valign="middle">
+## Con qué trabajo
 
-<img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/assets/radar-langs-dark.svg" width="400" alt="radar de lenguajes">
+| Área | Herramientas |
+|---|---|
+| **Datos y BI** | SQL, DuckDB, Power BI (DAX), Looker Studio |
+| **Análisis** | Python (pandas, statsmodels, scikit-learn), R (XGBoost, Stan) |
+| **Apps** | TypeScript, React Native, Flutter, SQLite |
+| **Escritura** | LaTeX, informes reproducibles |
 
-</td>
-</tr>
-</table>
+## Detrás de los proyectos
 
-</div>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/s7ex-j/s7ex-j/main/ciudad/portada/escritorio-noche.webp"><img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/main/ciudad/portada/escritorio-dia.webp" width="49%" alt="Term en el escritorio, frente a tres monitores"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/s7ex-j/s7ex-j/main/ciudad/portada/noni-noche.webp"><img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/main/ciudad/portada/noni-dia.webp" width="49%" alt="Noni, la gata, duerme junto a la biblioteca"></picture></p>
 
----
+## Cómo está hecho este README
 
-<div align="center">
+La ciudad se vuelve a dibujar sola cada día y con cada visita. Usa siete lenguajes, y cada uno hace una parte:
 
-## 📊 Pulso
+| Lenguaje | Qué hace | Archivo |
+|---|---|---|
+| **Python** | Reúne mis commits y versiones públicas | [`datos/recolectar.py`](ciudad/datos/recolectar.py) |
+| **SQL** | Los resume por semana y por repo, con DuckDB | [`datos/resumen.sql`](ciudad/datos/resumen.sql) |
+| **R** | Calcula el ritmo con un modelo para conteos | [`analisis/ritmo.R`](ciudad/analisis/ritmo.R) |
+| **TypeScript** | Entiende lo que piden las visitas | [`interaccion/accion.ts`](ciudad/interaccion/accion.ts) |
+| **Rust** | Dibuja la ciudad y la anima | [`motor/src/ciudad.rs`](ciudad/motor/src/ciudad.rs) |
+| **Go** | Escribe este README y busca enlaces rotos | [`plantilla/main.go`](ciudad/plantilla/main.go) |
+| **Bash** | Encadena todo lo anterior | [`dibujar.sh`](ciudad/dibujar.sh) |
 
-<!-- Generated by scripts/cards.py - no external dependencies -->
-<img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/assets/card-pulse-dark.svg" width="960" alt="GitHub Pulse">
+```mermaid
+flowchart LR
+    api[API de GitHub] --> py[Python] --> sql[SQL] --> r[R] --> go[Go] --> readme[README]
+    sql --> rust[Rust] --> ciudad[Ciudad]
+    v[Visitas] --> ts[TypeScript] --> rust
+```
 
-</div>
+<sub>El cuarto de Term es 3D hecho con three.js.</sub>
 
----
-
-<div align="center">
-
-## 🌟 Proyectos destacados
-
-<table>
-<tr>
-<td width="50%" align="center" valign="top">
-
-<a href="https://github.com/s7ex-j/dashboard-demanda-delivery" target="_blank" rel="noopener">
-<img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/assets/card-featured-0-dark.svg" width="480" alt="Dashboard de demanda">
-</a>
-
-</td>
-<td width="50%" align="center" valign="top">
-
-<a href="https://github.com/s7ex-j/demanda-delivery-v2" target="_blank" rel="noopener">
-<img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/assets/card-featured-1-dark.svg" width="480" alt="Elasticidad">
-</a>
-
-</td>
-</tr>
-<tr>
-<td width="50%" align="center" valign="top">
-
-<a href="https://github.com/s7ex-j/A.N.D.R.E-Modelo-predictivo-mundiales" target="_blank" rel="noopener">
-<img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/assets/card-featured-2-dark.svg" width="480" alt="A.N.D.R.E.">
-</a>
-
-</td>
-<td width="50%" align="center" valign="top">
-
-<a href="https://github.com/s7ex-j/Dophamine" target="_blank" rel="noopener">
-<img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/assets/card-featured-3-dark.svg" width="480" alt="Dophamine">
-</a>
-
-</td>
-</tr>
-</table>
-
-</div>
-
----
+Muestro cómo hago estos proyectos en Instagram: [@s7ex.git](https://www.instagram.com/s7ex.git/)

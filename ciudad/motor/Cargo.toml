@@ -1,0 +1,15 @@
+[package]
+name = "ciudad"
+version = "0.2.0"
+edition = "2021"
+description = "Dibuja una ciudad isométrica donde cada edificio es un repositorio"
+
+[dependencies]
+resvg = { version = "0.45", default-features = false, features = ["text", "raster-images"] }
+base64 = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+webp-animation = "0.10"
+
+[profile.release]
+opt-level = 3

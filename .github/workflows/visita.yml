@@ -1,0 +1,64 @@
+name: Visita a la ciudad
+
+on:
+  issues:
+    types: [opened]
+
+concurrency:
+  group: output-branch
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  visita:
+    if: startsWith(github.event.issue.title, 'ciudad:')
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: output
+          path: output
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ciudad/motor/target
+          key: motor-${{ hashFiles('ciudad/motor/**', '!ciudad/motor/target/**') }}
+      # Atiende todas las visitas abiertas, no solo la que lo activó: si llegan varias juntas,
+      # GitHub descarta corridas en espera y alguna se quedaría sin respuesta.
+      - name: Aplicar las visitas
+        run: |
+          gh issue list --state open --limit 100 --json number,title > issues.json
+          node ciudad/interaccion/accion.ts issues.json output/ciudad/datos/estado.json respuestas.json
+      - name: Dibujar
+        run: |
+          cargo run --quiet --release --manifest-path ciudad/motor/Cargo.toml -- output/ciudad/datos output/ciudad --solo-ciudad
+      - name: Guardar
+        run: |
+          git -C output config user.name "github-actions[bot]"
+          git -C output config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C output add ciudad
+          if ! git -C output diff --staged --quiet; then
+            # La rama output guarda un solo commit: las imágenes cambian cada día y su historial no sirve.
+            antes=$(git -C output rev-parse HEAD)
+            nuevo=$(git -C output commit-tree "$(git -C output write-tree)" -m "Ciudad al día")
+            git -C output push --force-with-lease="output:$antes" origin "$nuevo:refs/heads/output"
+          fi
+      - name: Responder y cerrar
+        run: |
+          jq -c '.[]' respuestas.json | while read -r r; do
+            jq -r .texto <<< "$r" > texto.md
+            numero=$(jq -r .numero <<< "$r")
+            gh issue comment "$numero" --body-file texto.md
+            gh issue close "$numero" --reason completed
+          done
