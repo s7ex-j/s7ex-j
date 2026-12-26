@@ -1,68 +1,85 @@
 // Aplica a la ciudad lo que piden las visitas por medio de issues.
 //
 // Uso: node accion.ts issues.json estado.json respuestas.json
-// `issues.json` es la salida de `gh issue list --json number,title`. El título de un issue lo
+//      node accion.ts --quitar 12 estado.json       (saca de la ciudad lo que dejó el issue 12)
+//
+// `issues.json` es la salida de `gh issue list --json number,title,author`. El título de un issue lo
 // escribe cualquiera: solo se acepta si coincide exactamente con una acción conocida.
 
 import { readFileSync, writeFileSync } from "node:fs";
 
-type Accion = "auto" | "arbol" | "globo" | "garua";
-type Estado = { autos: number; arboles: number; globos: number; garua: boolean; visitas: number };
-type Issue = { number: number; title: string };
-type Respuesta = { numero: number; texto: string };
+type Tipo = "casa" | "arbol" | "auto" | "globo";
+type Cosa = { tipo: Tipo; de: string; numero: number };
+type Estado = { garua: boolean; visitas: number; cosas: Cosa[] };
+type Issue = { number: number; title: string; author: { login: string } };
+type Respuesta = { numero: number; texto: string; foto: boolean };
 
-// Lo que cabe en el dibujo. Al llenarse, se empieza de nuevo.
-const CABEN = { autos: 8, arboles: 22, globos: 5 };
+// Lotes del barrio de visitas, y cuántos puede ocupar una misma persona.
+const LOTES = 24;
+const POR_PERSONA = 3;
+const IMAGENES = "https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad";
 
-const sumar = (e: Estado, cosa: keyof typeof CABEN): [Partial<Estado>, boolean] =>
-  e[cosa] >= CABEN[cosa] ? [{ [cosa]: 1 }, true] : [{ [cosa]: e[cosa] + 1 }, false];
-
-const acciones: Record<Accion, (e: Estado) => [Partial<Estado>, string, string]> = {
-  auto: (e) => {
-    const [cambio, lleno] = sumar(e, "autos");
-    return lleno
-      ? [cambio, "Había demasiado tránsito, así que tu auto se queda con la calle.", "There was too much traffic, so your car gets the street to itself."]
-      : [cambio, "Tu auto ya circula por la ciudad.", "Your car is now driving around the city."];
-  },
-  arbol: (e) => {
-    const [cambio, lleno] = sumar(e, "arboles");
-    return lleno
-      ? [cambio, "No cabía un árbol más. El tuyo es el primero de un parque nuevo.", "There was no room for another tree. Yours is the first in a new park."]
-      : [cambio, "Tu árbol ya está plantado.", "Your tree has been planted."];
-  },
-  globo: (e) => {
-    const [cambio, lleno] = sumar(e, "globos");
-    return lleno
-      ? [cambio, "Los otros globos aterrizaron. El cielo es tuyo.", "The other balloons have landed. The sky is yours."]
-      : [cambio, "Tu globo ya está volando.", "Your balloon is in the air."];
-  },
-  garua: (e) => e.garua
-    ? [{ garua: false }, "Se despejó el cielo.", "The sky cleared up."]
-    : [{ garua: true }, "Empezó la garúa.", "It started to drizzle."],
+const frases: Record<Tipo, [string, string]> = {
+  casa: ["Tu casa ya está construida", "Your house has been built"],
+  arbol: ["Tu árbol ya está plantado", "Your tree has been planted"],
+  auto: ["Tu auto ya está estacionado", "Your car is parked"],
+  globo: ["Tu globo ya está en el aire", "Your balloon is in the air"],
 };
 
-const esAccion = (t: string): t is Accion => Object.hasOwn(acciones, t);
+const esTipo = (t: string): t is Tipo => Object.hasOwn(frases, t);
+
+/** Agrega la cosa y desocupa lotes: primero los más antiguos de la misma persona, luego los de todos. */
+function ocupar(cosas: Cosa[], nueva: Cosa): Cosa[] {
+  const suyas = cosas.filter((c) => c.de === nueva.de);
+  const sobran = new Set(suyas.slice(0, Math.max(0, suyas.length - POR_PERSONA + 1)));
+  return [...cosas.filter((c) => !sobran.has(c)), nueva].slice(-LOTES);
+}
 
 export function aplicar(estado: Estado, issues: Issue[]): { estado: Estado; respuestas: Respuesta[] } {
   const respuestas: Respuesta[] = [];
-  for (const { number: numero, title } of [...issues].sort((a, b) => a.number - b.number)) {
+  for (const { number: numero, title, author } of [...issues].sort((a, b) => a.number - b.number)) {
     const pedido = /^ciudad: ([a-z]+)$/.exec(title.trim())?.[1] ?? "";
-    if (!esAccion(pedido)) continue;
-    const [cambio, es, en] = acciones[pedido](estado);
-    estado = { ...estado, ...cambio, visitas: estado.visitas + 1 };
+    let es: string, en: string, foto = false;
+    if (esTipo(pedido)) {
+      const de = author.login.replace(/[^A-Za-z0-9-]/g, "").slice(0, 39);
+      estado = { ...estado, cosas: ocupar(estado.cosas, { tipo: pedido, de, numero }) };
+      [es, en] = frases[pedido];
+      es += ", con tu usuario en el letrero. Así se ve de cerca:";
+      en += ", with your username on the sign. Here it is up close:";
+      foto = true;
+    } else if (pedido === "garua") {
+      estado = { ...estado, garua: !estado.garua };
+      [es, en] = estado.garua ? ["Empezó la garúa.", "It started to drizzle."] : ["Se despejó el cielo.", "The sky cleared up."];
+    } else {
+      continue;
+    }
+    estado = { ...estado, visitas: estado.visitas + 1 };
+    const imagen = foto ? `\n\n![${es.split(",")[0]}](${IMAGENES}/visitas/${numero}.png)` : "";
     respuestas.push({
       numero,
-      texto: `${es} El dibujo puede tardar unos minutos en cambiar.\n\n${en} The drawing may take a few minutes to update.\n\n[s7ex-j](https://github.com/s7ex-j)`,
+      foto,
+      texto: `${es}\n\n${en}${imagen}\n\n[Ver toda la ciudad · See the whole city](${IMAGENES}/ciudad-grande-noche.png). En mi perfil puede tardar unos minutos en cambiar · It may take a few minutes to update on [my profile](https://github.com/s7ex-j).`,
     });
   }
   return { estado, respuestas };
 }
 
-if (import.meta.main ?? process.argv[1]?.endsWith("accion.ts")) {
-  const [, , issues, estado, respuestas] = process.argv;
-  if (!issues || !estado || !respuestas) throw new Error("uso: accion.ts issues.json estado.json respuestas.json");
-  const r = aplicar(JSON.parse(readFileSync(estado, "utf8")), JSON.parse(readFileSync(issues, "utf8")));
-  writeFileSync(estado, JSON.stringify(r.estado, null, 2) + "\n");
-  writeFileSync(respuestas, JSON.stringify(r.respuestas));
-  console.log(`${r.respuestas.length} visita(s) aplicada(s)`);
+export const quitar = (estado: Estado, numero: number): Estado => ({
+  ...estado,
+  cosas: estado.cosas.filter((c) => c.numero !== numero),
+});
+
+if (process.argv[1]?.endsWith("accion.ts")) {
+  const leer = (ruta: string) => JSON.parse(readFileSync(ruta, "utf8"));
+  const guardar = (ruta: string, v: unknown) => writeFileSync(ruta, JSON.stringify(v, null, 2) + "\n");
+  const [a, b, c] = process.argv.slice(2);
+  if (!a || !b || !c) throw new Error("uso: accion.ts issues.json estado.json respuestas.json | --quitar N estado.json");
+  if (a === "--quitar") {
+    guardar(c, quitar(leer(c), Number(b)));
+  } else {
+    const r = aplicar(leer(b), leer(a));
+    guardar(b, r.estado);
+    guardar(c, r.respuestas);
+    console.log(`${r.respuestas.length} visita(s) aplicada(s)`);
+  }
 }

@@ -38,11 +38,11 @@ jobs:
       # GitHub descarta corridas en espera y alguna se quedaría sin respuesta.
       - name: Aplicar las visitas
         run: |
-          gh issue list --state open --limit 100 --json number,title > issues.json
+          gh issue list --state open --limit 100 --json number,title,author > issues.json
           node ciudad/interaccion/accion.ts issues.json output/ciudad/datos/estado.json respuestas.json
       - name: Dibujar
         run: |
-          cargo run --quiet --release --manifest-path ciudad/motor/Cargo.toml -- output/ciudad/datos output/ciudad --solo-ciudad
+          cargo run --quiet --release --manifest-path ciudad/motor/Cargo.toml -- output/ciudad/datos output/ciudad --solo-ciudad $(jq -r '.[] | select(.foto) | .numero' respuestas.json)
       - name: Guardar
         run: |
           git -C output config user.name "github-actions[bot]"

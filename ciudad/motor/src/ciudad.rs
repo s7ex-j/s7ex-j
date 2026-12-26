@@ -1,7 +1,7 @@
 //! La ciudad completa, las tarjetas de cada repo y la avenida de semanas.
 
-use crate::plano::{Azar, Color, Plano};
-use crate::Mundo;
+use crate::plano::{Azar, Color, Plano, Punto};
+use crate::{Cosa, Mundo, Tipo};
 use std::f32::consts::TAU;
 
 pub struct Repo {
@@ -78,7 +78,7 @@ fn edificio(p: &mut Plano, m: &Mundo, i: usize, a: f32, b: f32, t: f32, con_term
         p.caja(a, b, w, w, 0.18, h, c);
         p.ventanas(a, b, w, w, 1.0, h - 1.0, 4, filas(h - 1.0), t, semilla);
     }
-    p.letrero(a + 0.12, b + w, w - 0.24, 0.95, REPOS[i].letrero);
+    p.letrero(a + 0.12, b + w, w - 0.24, 0.95, 0.62, REPOS[i].letrero);
     let z = 0.18 + h;
     if con_term {
         let (x, y) = p.iso(a + w / 2.0, b + w / 2.0, z);
@@ -173,59 +173,68 @@ fn cielo(p: &mut Plano, t: f32) {
     }
 }
 
-fn globo(p: &mut Plano, k: usize, t: f32) {
-    let (x, y, s) = [(420.0, 150.0, 1.0), (905.0, 92.0, 0.8), (220.0, 400.0, 0.9), (1180.0, 300.0, 1.0), (520.0, 66.0, 0.6)][k % 5];
-    let y = y + (TAU * t + k as f32 * 1.3).sin() * 9.0;
-    let c = AUTOS[k * 2 % 3];
+fn globo(p: &mut Plano, (x, y): Punto, s: f32, c: Color) {
     p.agregar(format_args!(
-        r##"<g transform="translate({x} {y:.1}) scale({s})"><path d="M-34-6a34 34 0 1 1 68 0c0 20-20 32-24 44h-20c-4-12-24-24-24-44z" fill="{c}"/><path d="M-13-6a13 34 0 1 1 26 0c0 20-6 32-8 44h-10c-2-12-8-24-8-44z" fill="#fff" fill-opacity=".75"/><path d="M-9 38l3 14M9 38l-3 14" stroke="#5b4636" stroke-width="1.6"/><rect x="-8" y="51" width="16" height="12" rx="2" fill="#7a5238"/></g>"##
+        r##"<g transform="translate({x:.1} {y:.1}) scale({s})"><path d="M-34-6a34 34 0 1 1 68 0c0 20-20 32-24 44h-20c-4-12-24-24-24-44z" fill="{c}"/><path d="M-13-6a13 34 0 1 1 26 0c0 20-6 32-8 44h-10c-2-12-8-24-8-44z" fill="#fff" fill-opacity=".75"/><path d="M-9 38l3 14M9 38l-3 14" stroke="#5b4636" stroke-width="1.6"/><rect x="-8" y="51" width="16" height="12" rx="2" fill="#7a5238"/></g>"##
     ));
 }
 
-/// Lugares libres para los árboles que plantan las visitas, de atrás hacia adelante.
-fn jardin() -> Vec<(f32, f32)> {
-    let mut v = Vec::new();
-    for b in [0.3, 1.2, 2.1, 4.8, 5.7, 6.6] {
-        v.push((17.5, b));
-        v.push((18.3, b + 0.45));
-    }
-    v.extend((0..10).map(|k| (-0.2 + k as f32 * 1.85, 9.45)));
-    v
+/// El barrio de visitas: manzanas de cuatro lotes que se suman delante de la ciudad.
+const LOTES: usize = 4;
+const MANZANAS: usize = 6;
+const LARGO: f32 = 5.1;
+const FONDO: f32 = 6.0;
+const INICIO: f32 = 10.0;
+
+/// Siempre queda al menos un lote libre a la vista, hasta llegar al tope.
+fn manzanas(m: &Mundo) -> usize {
+    (m.estado.cosas.len() / LOTES + 1).min(MANZANAS)
 }
 
-pub fn ciudad(m: &Mundo, noche: bool, t: f32) -> Plano {
-    let e = &m.estado;
-    let mut p = Plano::nuevo(1280, 640, noche);
-    cielo(&mut p, t);
-    p.u = 26.5;
-    p.origen = (539.0, 241.0);
-    for k in 0..(e.globos as usize).min(5) {
-        globo(&mut p, k, t);
-    }
+fn lote(k: usize) -> (f32, f32) {
+    (-1.6 + (k % LOTES) as f32 * LARGO, INICIO + (k / LOTES) as f32 * FONDO)
+}
 
-    p.caja(-1.6, -1.6, 20.4, 11.6, -0.7, 0.7, Color::hex(0x6CC18F));
-    let calle = |p: &mut Plano, a: f32, b: f32, w: f32, d: f32| {
-        let q = [p.iso(a, b, 0.0), p.iso(a + w, b, 0.0), p.iso(a + w, b + d, 0.0), p.iso(a, b + d, 0.0)];
-        p.poli(Color::hex(0x5B6B7F), &q);
-    };
-    calle(&mut p, -1.6, 3.1, 20.4, 1.0);
-    calle(&mut p, -1.6, 7.9, 20.4, 1.0);
+fn calle(p: &mut Plano, a: f32, b: f32, w: f32, d: f32) {
+    let q = [p.iso(a, b, 0.0), p.iso(a + w, b, 0.0), p.iso(a + w, b + d, 0.0), p.iso(a, b + d, 0.0)];
+    p.poli(Color::hex(0x5B6B7F), &q);
+}
+
+fn linea(p: &mut Plano, b: f32) {
+    for k in 0..20 {
+        let a = -1.4 + k as f32;
+        let q = [p.iso(a, b - 0.03, 0.0), p.iso(a + 0.4, b - 0.03, 0.0), p.iso(a + 0.4, b + 0.03, 0.0), p.iso(a, b + 0.03, 0.0)];
+        p.poli(Color::hex(0xEEF3F7), &q);
+    }
+}
+
+/// La imagen crece con el barrio: la escala no cambia hasta que ya no cabe a lo ancho.
+pub fn ciudad(m: &Mundo, noche: bool, t: f32) -> Plano {
+    let filas = manzanas(m);
+    let (u, fin) = (26.5, INICIO + filas as f32 * FONDO);
+    let (izq, der) = ((fin + 1.6) * u * 0.866, 20.4 * u * 0.866);
+    let ancho = (izq + der + 150.0).max(1280.0) as u32 / 2 * 2;
+    let arriba = 250.0;
+    let alto = (arriba + (18.8 + fin) * u * 0.5 + 0.7 * u + 26.0) as u32 / 2 * 2;
+    let mut p = Plano::nuevo(ancho, alto, noche);
+    cielo(&mut p, t);
+    p.u = u;
+    p.origen = ((ancho as f32 + izq - der) / 2.0, arriba);
+    globo(&mut p, (ancho as f32 - 330.0, 110.0 + (TAU * t).sin() * 9.0), 0.8, AUTOS[2]);
+
+    p.caja(-1.6, -1.6, 20.4, fin + 1.6, -0.7, 0.7, Color::hex(0x6CC18F));
+    for b in [3.1, 7.9] {
+        calle(&mut p, -1.6, b, 20.4, 1.0);
+        linea(&mut p, b + 0.5);
+    }
     for a in [3.1, 7.7, 12.3] {
         calle(&mut p, a, -1.6, 1.0, 11.6);
-    }
-    for k in 0..20 {
-        for b in [3.6, 8.4] {
-            let a = -1.4 + k as f32;
-            let q = [p.iso(a, b - 0.03, 0.0), p.iso(a + 0.4, b - 0.03, 0.0), p.iso(a + 0.4, b + 0.03, 0.0), p.iso(a, b + 0.03, 0.0)];
-            p.poli(Color::hex(0xEEF3F7), &q);
-        }
     }
 
     // Los más altos van en la fila de atrás.
     let mut orden: Vec<usize> = (0..REPOS.len()).collect();
     orden.sort_by(|a, b| altura(m, *b).total_cmp(&altura(m, *a)));
     let reina = mas_alto(m);
-    let autos = 4 + (e.autos as usize).min(8);
     for fila in 0..2 {
         let b = fila as f32 * 4.6 + 0.2;
         for (k, i) in [orden[fila * 4 + 1], orden[fila * 4], orden[fila * 4 + 2], orden[fila * 4 + 3]].into_iter().enumerate() {
@@ -233,37 +242,183 @@ pub fn ciudad(m: &Mundo, noche: bool, t: f32) -> Plano {
             edificio(&mut p, m, i, a, b, t, i == reina);
             p.arbol(a + 2.72, b + 2.72, 0.85);
         }
-        transito(&mut p, fila, autos, t);
+        transito(&mut p, fila, t);
     }
-    for k in 0..11 {
-        p.arbol(-1.1 + k as f32 * 1.85, 9.5, 0.9);
+    for (a, b) in [(17.5, 0.3), (18.3, 0.75), (17.5, 1.2), (18.3, 1.65), (17.5, 4.8), (18.3, 5.25), (17.5, 5.7)] {
+        p.arbol(a, b, 1.0);
     }
-    let mut plantados: Vec<_> = jardin().into_iter().take(e.arboles as usize).collect();
-    plantados.sort_by(|x, y| (x.0 + x.1).total_cmp(&(y.0 + y.1)));
-    for (a, b) in plantados {
-        p.arbol(a, b, 1.05);
+
+    for f in 0..filas {
+        for k in f * LOTES..(f + 1) * LOTES {
+            terreno(&mut p, k, m.estado.cosas.get(k), t);
+        }
+        let b = INICIO + f as f32 * FONDO + FONDO - 1.05;
+        calle(&mut p, -1.6, b, 20.4, 1.0);
+        linea(&mut p, b + 0.5);
+        let ida = f % 2 == 0;
+        let avance = (t * 19.2 + f as f32 * 5.3 + 2.0) % 19.2;
+        p.auto(if ida { -1.5 + avance } else { 17.6 - avance }, b + if ida { 0.48 } else { 0.03 }, AUTOS[(f + 1) % 6], ida);
     }
-    if e.garua {
+    if let Some(c) = m.estado.cosas.last() {
+        marca(&mut p, m.estado.cosas.len() - 1, c.tipo, t);
+    }
+    if m.estado.garua {
         lluvia(&mut p, t);
     }
     p
 }
 
-/// Reparte los autos en cuatro carriles; todos dan una vuelta exacta por ciclo.
-fn transito(p: &mut Plano, fila: usize, autos: usize, t: f32) {
+/// Un color fijo para cada visita.
+fn color_de(c: &Cosa) -> Color {
+    let n = c.de.bytes().fold(c.numero, |h, b| h.wrapping_mul(31).wrapping_add(b as u32));
+    [0xE2557B, 0xF2B134, 0x3B82C4, 0xEF7B52, 0x20A4A8, 0x7A63D1, 0xD9583B].map(Color::hex)[(n % 7) as usize]
+}
+
+fn terreno(p: &mut Plano, k: usize, cosa: Option<&Cosa>, t: f32) {
+    let (a, b) = lote(k);
+    let suelo = if cosa.is_some() { 0xA9DDB4 } else { 0xD9CDA6 };
+    p.caja(a + 0.15, b + 0.15, LARGO - 0.3, FONDO - 1.35, 0.0, 0.1, Color::hex(suelo));
+    let (cx, cy) = (a + LARGO / 2.0, b + 2.05);
+    match cosa {
+        Some(c) => {
+            let color = color_de(c);
+            p.sombra = 0.16;
+            match c.tipo {
+                Tipo::Casa => casa(p, cx - 1.35, cy - 1.15, color),
+                Tipo::Arbol => {
+                    p.arbol(cx - 1.5, cy + 0.3, 1.5);
+                    p.arbol(cx + 0.1, cy, 3.3);
+                }
+                Tipo::Auto => auto_estacionado(p, cx - 1.7, cy - 0.7, color),
+                Tipo::Globo => {
+                    let (x, y) = p.iso(cx, cy, 0.1);
+                    let dy = (TAU * t + k as f32).sin() * 5.0;
+                    p.caja(cx - 0.4, cy - 0.4, 0.8, 0.8, 0.1, 0.15, Color::hex(0x7A5238));
+                    p.agregar(format_args!(r##"<path d="M{x:.1} {:.1}V{:.1}" stroke="#e9dcc0" stroke-width="2"/>"##, y - 3.0, y - 22.0 + dy));
+                    globo(p, (x, y - 96.0 + dy), 1.2, color);
+                }
+            }
+            let nombre: String = if c.de.chars().count() > 14 { c.de.chars().take(13).chain(['…']).collect() } else { c.de.clone() };
+            cartel(p, a, b, &nombre);
+            p.sombra = 0.42;
+        }
+        None => cartel(p, a, b, "+"),
+    }
+}
+
+fn cartel(p: &mut Plano, a: f32, b: f32, texto: &str) {
+    let largo = if texto == "+" { 1.3 } else { LARGO - 0.9 };
+    let (a, b) = (a + (LARGO - largo) / 2.0, b + FONDO - 1.75);
+    for x in [a + 0.2, a + largo - 0.35] {
+        p.caja(x, b, 0.15, 0.12, 0.1, 0.35, Color::hex(0x7A5238));
+    }
+    p.caja(a, b, largo, 0.14, 0.4, 1.02, Color::hex(0x12263A));
+    p.letrero(a, b + 0.14, largo, 0.4, 1.02, texto);
+}
+
+fn casa(p: &mut Plano, a: f32, b: f32, c: Color) {
+    let (w, d, h) = (2.7, 2.1, 1.7);
+    p.caja(a, b, w, d, 0.1, h, Color::hex(0xFFF3DC));
+    let z = 0.1 + h;
+    // Techo a dos aguas con la cumbrera a lo largo de `a`.
+    let (al, m) = (0.2, b + d / 2.0);
+    let (c1, c2) = (p.iso(a - al, m, z + 1.25), p.iso(a + w + al, m, z + 1.25));
+    let frontis = [p.iso(a + w, b, z), p.iso(a + w, b + d, z), p.iso(a + w, m, z + 1.1)];
+    p.poli(Color::hex(0xFFF3DC).tono(-0.26), &frontis);
+    let atras = [c1, c2, p.iso(a + w + al, b - al, z - 0.1), p.iso(a - al, b - al, z - 0.1)];
+    let frente = [c1, c2, p.iso(a + w + al, b + d + al, z - 0.1), p.iso(a - al, b + d + al, z - 0.1)];
+    p.poli(c.tono(0.25), &atras);
+    p.poli(c, &frente);
+    let cara = |p: &Plano, x0: f32, x1: f32, z0: f32, z1: f32| [p.iso(a + x0, b + d, z0), p.iso(a + x1, b + d, z0), p.iso(a + x1, b + d, z1), p.iso(a + x0, b + d, z1)];
+    let puerta = cara(p, 1.05, 1.65, 0.1, 1.25);
+    p.poli(Color::hex(0x7A5238), &puerta);
+    for x in [0.3, 1.95] {
+        let v = cara(p, x, x + 0.5, 0.65, 1.2);
+        p.poli_luz(Color::hex(if p.noche { 0xFFE08A } else { 0x8FC7E8 }), 1.0, &v);
+    }
+    let lado = [p.iso(a + w, b + 0.7, 0.65), p.iso(a + w, b + 1.4, 0.65), p.iso(a + w, b + 1.4, 1.25), p.iso(a + w, b + 0.7, 1.25)];
+    p.poli_luz(Color::hex(if p.noche { 0xFFE08A } else { 0x8FC7E8 }), 1.0, &lado);
+    p.arbol(a + w + 0.75, b + d + 0.1, 1.2);
+}
+
+fn auto_estacionado(p: &mut Plano, a: f32, b: f32, c: Color) {
+    let negro = Color::hex(0x1B2430);
+    p.caja(a - 0.3, b - 0.35, 4.0, 2.2, 0.1, 0.05, Color::hex(0x8592A3));
+    p.caja(a, b, 3.4, 1.5, 0.45, 0.65, c);
+    p.caja(a + 0.75, b + 0.12, 1.75, 1.26, 1.1, 0.62, c.tono(0.1));
+    let vidrio = Color::hex(if p.noche { 0x8FB8E8 } else { 0xCFEBFA });
+    for (x0, x1) in [(0.88, 1.55), (1.68, 2.36)] {
+        let v = [p.iso(a + x0, b + 1.38, 1.16), p.iso(a + x1, b + 1.38, 1.16), p.iso(a + x1, b + 1.38, 1.62), p.iso(a + x0, b + 1.38, 1.62)];
+        p.poli_luz(vidrio, 1.0, &v);
+    }
+    let parabrisas = [p.iso(a + 2.5, b + 0.24, 1.16), p.iso(a + 2.5, b + 1.26, 1.16), p.iso(a + 2.5, b + 1.26, 1.62), p.iso(a + 2.5, b + 0.24, 1.62)];
+    p.poli_luz(vidrio.tono(-0.15), 1.0, &parabrisas);
+    for y in [0.15, 1.0] {
+        let faro = [p.iso(a + 3.4, b + y, 0.75), p.iso(a + 3.4, b + y + 0.35, 0.75), p.iso(a + 3.4, b + y + 0.35, 0.95), p.iso(a + 3.4, b + y, 0.95)];
+        p.poli_luz(Color::hex(0xFFF0B8), 1.0, &faro);
+    }
+    // Ruedas en el plano del costado.
+    for x in [0.75, 2.65] {
+        let (px, py) = p.iso(a + x, b + 1.52, 0.5);
+        let r = 0.36 * p.u;
+        p.agregar(format_args!(
+            r##"<g transform="matrix(.866 .5 0 1 {px:.1} {py:.1})"><circle r="{r:.1}" fill="{negro}"/><circle r="{:.1}" fill="#c9d3de"/></g>"##,
+            r * 0.45
+        ));
+    }
+}
+
+/// Flecha que rebota sobre la visita más reciente.
+fn marca(p: &mut Plano, k: usize, tipo: Tipo, t: f32) {
+    let (a, b) = lote(k);
+    let alto = match tipo {
+        Tipo::Casa => 3.6,
+        Tipo::Arbol => 4.3,
+        Tipo::Auto => 2.2,
+        Tipo::Globo => 5.6,
+    };
+    let (x, y) = p.iso(a + LARGO / 2.0, b + 2.05, alto);
+    let y = y - (TAU * t * 2.0).sin().abs() * 10.0;
+    p.agregar(format_args!(
+        r##"<path d="M{x:.1} {y:.1}l-13-16h7v-16h12v16h7z" fill="#ffd84d" stroke="#12263a" stroke-width="2.5" stroke-linejoin="round"/>"##
+    ));
+}
+
+/// Acercamiento a un lote, o a la azotea de Term si todavía no hay visitas.
+pub fn de_cerca(m: &Mundo, numero: Option<u32>, noche: bool) -> Plano {
+    let mut p = ciudad(m, noche, 0.12);
+    let pos = match numero {
+        Some(n) => m.estado.cosas.iter().position(|c| c.numero == n),
+        None => m.estado.cosas.len().checked_sub(1),
+    };
+    let (x, y) = match pos {
+        Some(k) => {
+            let (a, b) = lote(k);
+            p.iso(a + LARGO / 2.0, b + 2.6, 1.6)
+        }
+        None => p.iso(6.0, 2.0, 6.0),
+    };
+    let (w, h) = (500.0, 250.0);
+    let borde = |v: f32, tope: f32| v.clamp(0.0, tope);
+    p.vista = Some((borde(x - w / 2.0, p.ancho as f32 - w), borde(y - h / 2.0, p.alto as f32 - h), w, h));
+    (p.ancho, p.alto) = (1280, 640);
+    p
+}
+
+/// La ciudad entera al doble de tamaño, para verla con calma.
+pub fn grande(m: &Mundo, noche: bool) -> Plano {
+    let mut p = ciudad(m, noche, 0.12);
+    p.vista = Some((0.0, 0.0, p.ancho as f32, p.alto as f32));
+    (p.ancho, p.alto) = (p.ancho * 2, p.alto * 2);
+    p
+}
+
+/// Un auto por carril; todos dan una vuelta exacta por ciclo.
+fn transito(p: &mut Plano, fila: usize, t: f32) {
     let base = 3.13 + fila as f32 * 4.8;
-    let mut lista: Vec<(f32, f32, Color, bool)> = (0..autos)
-        .filter(|k| k % 2 == fila)
-        .map(|k| {
-            let ida = k / 2 % 2 == 0;
-            let puesto = (k / 4) as f32 * 6.4 + (k % 4) as f32 * 3.1;
-            let avance = (t * 19.2 + puesto) % 19.2;
-            (if ida { -1.5 + avance } else { 17.6 - avance }, base + if ida { 0.42 } else { 0.0 }, AUTOS[k % 6], ida)
-        })
-        .collect();
-    lista.sort_by(|x, y| (x.0 + x.1).total_cmp(&(y.0 + y.1)));
-    for (a, b, c, ida) in lista {
-        p.auto(a, b, c, ida);
+    for (k, ida) in [(fila, false), (fila + 3, true)] {
+        let avance = (t * 19.2 + k as f32 * 4.7) % 19.2;
+        p.auto(if ida { -1.5 + avance } else { 17.6 - avance }, base + if ida { 0.42 } else { 0.0 }, AUTOS[k], ida);
     }
 }
 

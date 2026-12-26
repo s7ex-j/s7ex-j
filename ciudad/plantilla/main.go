@@ -87,6 +87,7 @@ func armar(datos, destino string) error {
 		"tema": func(archivo, formato, ancho, alt string) string {
 			return doble(generado+archivo, formato, ancho, alt)
 		},
+		"captura": func(archivo string) string { return fijo + "capturas/" + archivo + ".webp" },
 		"portada": func(archivo, ancho, alt string) string { return doble(fijo+archivo, "webp", ancho, alt) },
 	}
 	for plantilla, archivo := range destinos {

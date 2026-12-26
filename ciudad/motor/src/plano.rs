@@ -49,16 +49,21 @@ pub struct Plano {
     pub u: f32,
     pub origen: Punto,
     pub noche: bool,
+    /// Cuánto apaga la noche los colores, de 0 a 1.
+    pub sombra: f32,
+    /// Recorte (x, y, ancho, alto) que se amplía hasta llenar la imagen.
+    pub vista: Option<(f32, f32, f32, f32)>,
 }
 
 impl Plano {
     pub fn nuevo(ancho: u32, alto: u32, noche: bool) -> Self {
-        Plano { svg: String::new(), ancho, alto, u: 24.0, origen: (0.0, 0.0), noche }
+        Plano { svg: String::new(), ancho, alto, u: 24.0, origen: (0.0, 0.0), noche, sombra: 0.42, vista: None }
     }
 
     pub fn cerrar(&self) -> String {
+        let (x, y, w, h) = self.vista.unwrap_or((0.0, 0.0, self.ancho as f32, self.alto as f32));
         format!(
-            r#"<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{0}" height="{1}" viewBox="0 0 {0} {1}">{2}</svg>"#,
+            r#"<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{}" height="{}" viewBox="{x} {y} {w} {h}">{}</svg>"#,
             self.ancho, self.alto, self.svg
         )
     }
@@ -74,7 +79,7 @@ impl Plano {
 
     /// De noche todo se va hacia el azul.
     fn ambiente(&self, c: Color) -> Color {
-        if self.noche { c.mezcla(Color::hex(0x0B1030), 0.42) } else { c }
+        if self.noche { c.mezcla(Color::hex(0x0B1030), self.sombra) } else { c }
     }
 
     pub fn poli(&mut self, c: Color, puntos: &[Punto]) {
@@ -141,14 +146,14 @@ impl Plano {
     }
 
     /// Letrero apoyado en la cara izquierda del edificio.
-    pub fn letrero(&mut self, a: f32, b: f32, largo: f32, z: f32, texto: &str) {
+    pub fn letrero(&mut self, a: f32, b: f32, largo: f32, z: f32, alto: f32, texto: &str) {
         let (x, y) = self.iso(a, b, z);
         let (w, u) = (largo * self.u, self.u);
-        let cabe = (w - 8.0) / (texto.chars().count() as f32 * u * 0.4 * 0.8);
-        let tam = u * 0.4 * cabe.min(1.0);
+        let cabe = (w - 8.0) / (texto.chars().count() as f32 * u * alto * 0.645 * 0.76);
+        let tam = u * alto * 0.645 * cabe.min(1.0);
         self.agregar(format_args!(
             r##"<g transform="matrix(.866 .5 0 1 {x:.1} {y:.1})"><rect y="{:.1}" width="{w:.1}" height="{:.1}" fill="#12263a"/><text x="{:.1}" y="{:.1}" font-family="Sora" font-weight="800" font-size="{tam:.1}" text-anchor="middle" fill="#fff">{texto}</text></g>"##,
-            -u * 0.62, u * 0.62, w / 2.0, -u * 0.31 + tam * 0.36
+            -u * alto, u * alto, w / 2.0, -u * alto / 2.0 + tam * 0.36
         ));
     }
 
