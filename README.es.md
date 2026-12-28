@@ -213,7 +213,7 @@ Ver la ciudad en grande: [de noche](https://raw.githubusercontent.com/s7ex-j/s7e
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/avenida-noche.png"><img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/avenida-dia.png" width="100%" alt="Fila de 26 edificios, uno por semana, cuya altura mide los commits públicos."></picture>
 
-Cada edificio es una semana de commits públicos y cada lote vacío, una semana sin ninguno. En las últimas 8 semanas completas hubo 47, y el ritmo se mantiene estable.
+Cada edificio es una semana de commits públicos y cada lote vacío, una semana sin ninguno. En las últimas 8 semanas completas hubo 119, y el ritmo se mantiene estable.
 
 ## Detrás de los proyectos
 

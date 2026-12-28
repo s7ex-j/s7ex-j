@@ -213,7 +213,7 @@ See the whole city full size: [by night](https://raw.githubusercontent.com/s7ex-
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/avenida-noche.png"><img src="https://raw.githubusercontent.com/s7ex-j/s7ex-j/output/ciudad/avenida-dia.png" width="100%" alt="Row of 26 buildings, one per week, whose height measures public commits."></picture>
 
-Each building is a week of public commits and each empty lot, a week without any. The last 8 full weeks had 47, and the pace is steady.
+Each building is a week of public commits and each empty lot, a week without any. The last 8 full weeks had 119, and the pace is steady.
 
 ## Behind the projects
 
