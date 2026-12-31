@@ -1,0 +1,16 @@
+{
+  "garua": false,
+  "visitas": 2,
+  "cosas": [
+    {
+      "tipo": "arbol",
+      "de": "s7ex-j",
+      "numero": 6
+    },
+    {
+      "tipo": "casa",
+      "de": "s7ex-j",
+      "numero": 7
+    }
+  ]
+}
